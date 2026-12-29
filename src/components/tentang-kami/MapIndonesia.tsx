@@ -76,7 +76,7 @@ export default function MapIndonesia() {
   return (
     <div
       ref={containerRef}
-      className="rounded-2xl overflow-hidden shadow-md h-[260px] md:h-[400px]"
+      className="relative isolate z-0 rounded-2xl overflow-hidden shadow-md h-[260px] md:h-[400px]"
     />
   );
 }
