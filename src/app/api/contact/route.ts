@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { CONTACT_LOCATIONS } from "@/data/contactLocations";
 
 function escapeHtml(str: string): string {
   return str
@@ -14,10 +15,26 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, phone, message } = await req.json();
+    const { name, email, phone, location, otherLocation, message } = await req.json();
 
     if (!name || !email || !message) {
       return NextResponse.json({ error: "Mohon lengkapi semua field wajib." }, { status: 400 });
+    }
+
+    if (typeof location !== "string" || !CONTACT_LOCATIONS.some((option) => option === location)) {
+      return NextResponse.json({ error: "Mohon pilih lokasi Anda." }, { status: 400 });
+    }
+
+    const resolvedLocation = location === "Lainnya"
+      ? (typeof otherLocation === "string" ? otherLocation.trim() : "")
+      : location;
+
+    if (!resolvedLocation) {
+      return NextResponse.json({ error: "Mohon isi lokasi Anda." }, { status: 400 });
+    }
+
+    if (location === "Lainnya" && otherLocation.length > 100) {
+      return NextResponse.json({ error: "Lokasi maksimal 100 karakter." }, { status: 400 });
     }
 
     if (!EMAIL_REGEX.test(email)) {
@@ -31,6 +48,7 @@ export async function POST(req: NextRequest) {
     const safeName    = escapeHtml(name);
     const safeEmail   = escapeHtml(email);
     const safePhone   = escapeHtml(phone ?? "");
+    const safeLocation = escapeHtml(resolvedLocation);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
     const transporter = nodemailer.createTransport({
@@ -66,6 +84,10 @@ export async function POST(req: NextRequest) {
               <tr>
                 <td style="padding: 10px 0; color: #64748b; font-size: 13px; vertical-align: top;">Nomor Telepon</td>
                 <td style="padding: 10px 0; color: #1B3A6B; font-size: 14px;">${safePhone || "—"}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 0; color: #64748b; font-size: 13px; vertical-align: top;">Lokasi</td>
+                <td style="padding: 10px 0; color: #1B3A6B; font-size: 14px;">${safeLocation}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; color: #64748b; font-size: 13px; vertical-align: top; border-top: 1px solid #e2e8f0;">Pesan</td>

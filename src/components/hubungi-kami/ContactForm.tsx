@@ -1,20 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_LOCATIONS } from "@/data/contactLocations";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", location: "", otherLocation: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "location" && value !== "Lainnya" ? { otherLocation: "" } : {}),
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (form.location === "Lainnya" && !form.otherLocation.trim()) {
+      setStatus("error");
+      setErrorMsg("Mohon isi lokasi Anda.");
+      return;
+    }
     setStatus("loading");
     setErrorMsg("");
 
@@ -27,7 +38,7 @@ export default function ContactForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Gagal mengirim.");
       setStatus("success");
-      setForm({ name: "", email: "", phone: "", message: "" });
+      setForm({ name: "", email: "", phone: "", location: "", otherLocation: "", message: "" });
     } catch (err: unknown) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Terjadi kesalahan.");
@@ -107,6 +118,52 @@ export default function ContactForm() {
           className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/30 transition"
         />
       </div>
+
+      {/* Location */}
+      <div>
+        <label htmlFor="contact-location" className="block text-xs font-bold text-navy uppercase tracking-wide mb-1.5">
+          Lokasi <span className="text-teal">*</span>
+        </label>
+        <div className="relative">
+          <select
+            id="contact-location"
+            name="location"
+            value={form.location}
+            onChange={handleChange}
+            required
+            className={`w-full min-w-0 appearance-none border border-gray-200 bg-white rounded-xl pl-4 pr-12 py-3 text-sm font-normal ${form.location ? "text-gray-700" : "text-gray-300"} focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/30 transition`}
+          >
+            <option value="" disabled>Pilih lokasi Anda</option>
+            {CONTACT_LOCATIONS.map((location) => (
+              <option key={location} value={location} className="text-gray-700">{location}</option>
+            ))}
+          </select>
+          <svg aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+
+      {form.location === "Lainnya" && (
+        <div>
+          <label htmlFor="contact-other-location" className="block text-xs font-bold text-navy uppercase tracking-wide mb-1.5">
+            Lokasi Lainnya <span className="text-teal">*</span>
+          </label>
+          <input
+            id="contact-other-location"
+            type="text"
+            name="otherLocation"
+            value={form.otherLocation}
+            onChange={handleChange}
+            required
+            maxLength={100}
+            pattern={".*\\S.*"}
+            title="Mohon isi lokasi Anda."
+            placeholder="Masukkan kota / lokasi Anda"
+            className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/30 transition"
+          />
+        </div>
+      )}
 
       {/* Message */}
       <div>
