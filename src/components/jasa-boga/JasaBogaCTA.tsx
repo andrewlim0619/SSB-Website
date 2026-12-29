@@ -14,7 +14,7 @@ export default function JasaBogaCTA() {
         src="/images/banner/warehouse.jpg"
         alt=""
         fill
-        className="object-cover object-center opacity-10"
+        className="object-cover object-center opacity-10" sizes="100vw"
       />
       <div
         className="absolute inset-0"

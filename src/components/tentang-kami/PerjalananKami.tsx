@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -46,7 +48,8 @@ const milestones = [
   },
 ];
 
-export default function PerjalananKami() {
+export default function PerjalananKami({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
@@ -69,10 +72,10 @@ export default function PerjalananKami() {
           {/* Right: timeline */}
           <FadeUp delay={100}>
             <span className="text-xs font-bold text-teal uppercase tracking-widest mb-2 block">
-              Perjalanan Kami
+              {t("Perjalanan Kami")}
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-navy mb-8 leading-tight">
-              Komitmen untuk Tumbuh<br />Bersama Mitra Kami
+              {t("Komitmen untuk Tumbuh")}<br />{t("Bersama Mitra Kami")}
             </h2>
 
             <div className="relative">
@@ -94,8 +97,8 @@ export default function PerjalananKami() {
                         <span className="text-gray-300 text-sm font-bold">•</span>
                         <span className="text-base font-bold text-teal">{m.year}</span>
                       </div>
-                      <h3 className="text-sm font-bold text-navy mb-1">{m.title}</h3>
-                      <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                      <h3 className="text-sm font-bold text-navy mb-1">{t(m.title)}</h3>
+                      <p className="text-xs text-gray-500 leading-relaxed">{t(m.desc)}</p>
                     </div>
 
                   </li>

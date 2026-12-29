@@ -1,3 +1,5 @@
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -11,7 +13,8 @@ const reasons = [
 ];
 
 
-export default function MengapaBermitra() {
+export default function MengapaBermitra({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
@@ -19,9 +22,9 @@ export default function MengapaBermitra() {
 
           {/* Left: reasons */}
           <FadeUp>
-            <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Keunggulan Kami</span>
+            <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Keunggulan Kami")}</span>
             <h2 className="text-2xl md:text-3xl font-bold text-navy mb-8 leading-tight">
-              Mengapa Bermitra<br />dengan SSB?
+              {t("Mengapa Bermitra")}<br />{t("dengan SSB?")}
             </h2>
             <ul className="space-y-4">
               {reasons.map((r) => (
@@ -32,8 +35,8 @@ export default function MengapaBermitra() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-navy">{r.title}</p>
-                    <p className="text-xs text-gray-500 leading-relaxed">{r.desc}</p>
+                    <p className="text-sm font-bold text-navy">{t(r.title)}</p>
+                    <p className="text-xs text-gray-500 leading-relaxed">{t(r.desc)}</p>
                   </div>
                 </li>
               ))}
@@ -45,7 +48,7 @@ export default function MengapaBermitra() {
             <div className="relative rounded-3xl overflow-hidden shadow-md w-full aspect-square">
               <Image
                 src="/images/banner/keunggulankami_collage.png"
-                alt="Keunggulan SSB"
+                alt={t("Keunggulan SSB")}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"

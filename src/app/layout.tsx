@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { ContactLanguageProvider } from "@/components/hubungi-kami/ContactLanguageProvider";
 
 const SITE_URL = "https://www.selerasuksesbersama.com";
 const SITE_NAME = "PT Selera Sukses Bersama";
@@ -147,9 +148,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <ContactLanguageProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </ContactLanguageProvider>
       </body>
     </html>
   );

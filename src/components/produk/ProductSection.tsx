@@ -1,6 +1,9 @@
 "use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 
-import Image from "next/image";
+
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import FadeUp from "@/components/ui/FadeUp";
@@ -20,6 +23,8 @@ interface ProductSectionProps {
   products: ProductItem[];
 }
 
+const maskImage = (src: string) => `url("${getImageProps({ src, alt: "", width: 64, height: 64, quality: 90 }).props.src}")`;
+
 const ICONS: Record<string, React.ReactNode> = {
   dimsum: (
     <svg className="w-8 h-8 text-navy" fill="currentColor" viewBox="0 0 100 100">
@@ -29,29 +34,31 @@ const ICONS: Record<string, React.ReactNode> = {
     </svg>
   ),
   saus: (
-    <span className="block w-8 h-8 shrink-0 bg-navy" style={{ WebkitMaskImage: "url('/images/icons/noun-jar-7571128.png')", maskImage: "url('/images/icons/noun-jar-7571128.png')", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
+    <span className="block w-8 h-8 shrink-0 bg-navy" style={{ WebkitMaskImage: maskImage("/images/icons/noun-jar-7571128.png"), maskImage: maskImage("/images/icons/noun-jar-7571128.png"), WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
   ),
   cemilan: (
-    <span className="block w-8 h-8 shrink-0 bg-navy" style={{ WebkitMaskImage: "url('/images/icons/noun-snack-8370495.png')", maskImage: "url('/images/icons/noun-snack-8370495.png')", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
+    <span className="block w-8 h-8 shrink-0 bg-navy" style={{ WebkitMaskImage: maskImage("/images/icons/noun-snack-8370495.png"), maskImage: maskImage("/images/icons/noun-snack-8370495.png"), WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
   ),
 };
 
 const BLUR_URL = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjFmNWY5Ii8+PC9zdmc+";
 
 function ProductCard({ product }: { product: ProductItem }) {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col h-full">
       <div className="relative h-36 sm:h-40 bg-gray-100">
-        <Image src={product.image} alt={product.name} fill className="object-cover" placeholder="blur" blurDataURL={BLUR_URL} />
+        <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 192px, 240px" className="object-cover" placeholder="blur" blurDataURL={BLUR_URL} />
       </div>
       <div className="p-3 flex flex-col flex-1">
-        <h3 className="text-xs font-bold text-navy mb-1 leading-snug line-clamp-2">{product.name}</h3>
-        <p className="text-xs text-gray-400 leading-relaxed line-clamp-2 flex-1">{product.description}</p>
+        <h3 className="text-xs font-bold text-navy mb-1 leading-snug line-clamp-2">{t(product.name)}</h3>
+        <p className="text-xs text-gray-400 leading-relaxed line-clamp-2 flex-1">{t(product.description)}</p>
         <Link
           href={`/produk/${product.slug}`}
           className="mt-3 text-xs font-bold text-teal hover:text-navy flex items-center gap-0.5 transition-colors"
         >
-          LIHAT DETAIL
+          {t("LIHAT DETAIL")}
           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
@@ -68,6 +75,8 @@ export default function ProductSection({
   subtitle,
   products,
 }: ProductSectionProps) {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
 
@@ -98,13 +107,13 @@ export default function ProductSection({
                   {ICONS[categoryId]}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-navy">{title}</h2>
-                  <p className="text-gray-400 text-xs">{subtitle}</p>
+                  <h2 className="text-xl font-bold text-navy">{t(title)}</h2>
+                  <p className="text-gray-400 text-xs">{t(subtitle)}</p>
                 </div>
               </div>
               <div className="bg-white/60 rounded-2xl border border-dashed border-amber-200 py-14 text-center">
-                <p className="text-gray-400 text-sm font-medium">Segera hadir</p>
-                <p className="text-gray-300 text-xs mt-1">Produk dalam kategori ini akan segera tersedia</p>
+                <p className="text-gray-400 text-sm font-medium">{t("Segera hadir")}</p>
+                <p className="text-gray-300 text-xs mt-1">{t("Produk dalam kategori ini akan segera tersedia")}</p>
               </div>
             </FadeUp>
           </div>
@@ -126,15 +135,15 @@ export default function ProductSection({
                   {ICONS[categoryId]}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-navy leading-tight">{title}</h2>
-                  <p className="text-gray-400 text-xs leading-snug">{subtitle}</p>
+                  <h2 className="text-xl font-bold text-navy leading-tight">{t(title)}</h2>
+                  <p className="text-gray-400 text-xs leading-snug">{t(subtitle)}</p>
                 </div>
               </div>
               <button
                 onClick={() => setExpanded((v) => !v)}
                 className="hidden sm:flex items-center gap-1 text-xs font-bold text-navy hover:text-teal transition-colors whitespace-nowrap"
               >
-                {expanded ? "SEMBUNYIKAN" : "LIHAT SEMUA"}
+                {expanded ? t("SEMBUNYIKAN") : t("LIHAT SEMUA")}
                 <svg
                   className={`w-4 h-4 transition-transform duration-300 ${expanded ? "rotate-90" : ""}`}
                   fill="none"
@@ -201,7 +210,7 @@ export default function ProductSection({
               onClick={() => setExpanded((v) => !v)}
               className="text-xs font-bold text-navy hover:text-teal flex items-center gap-1 transition-colors"
             >
-              {expanded ? `SEMBUNYIKAN ${title.toUpperCase()}` : `LIHAT SEMUA ${title.toUpperCase()}`}
+              {expanded ? `${t("SEMBUNYIKAN")} ${t(title).toUpperCase()}` : `${t("LIHAT SEMUA")} ${t(title).toUpperCase()}`}
               <svg
                 className={`w-3 h-3 transition-transform duration-300 ${expanded ? "rotate-90" : ""}`}
                 fill="none"

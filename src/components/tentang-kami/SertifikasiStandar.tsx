@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
@@ -59,15 +61,16 @@ const certs = [
   },
 ];
 
-export default function SertifikasiStandar({ showCTA = false }: { showCTA?: boolean }) {
+export default function SertifikasiStandar({ showCTA = false, language = "id" }: { showCTA?: boolean; language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="py-16 bg-blue-50">
       <div className="container-pad">
         <FadeUp className="text-center mb-10">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Komitmen Kualitas</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-3">Sertifikasi & Standar</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Komitmen Kualitas")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-3">{t("Sertifikasi & Standar")}</h2>
           <p className="text-sm text-gray-500 max-w-lg mx-auto">
-            Kami berkomitmen menjaga kualitas produk melalui penerapan standar keamanan pangan dan proses distribusi yang terkontrol.
+            {t("Kami berkomitmen menjaga kualitas produk melalui penerapan standar keamanan pangan dan proses distribusi yang terkontrol.")}
           </p>
         </FadeUp>
 
@@ -76,8 +79,8 @@ export default function SertifikasiStandar({ showCTA = false }: { showCTA?: bool
             <FadeUp key={c.label} delay={i * 60}>
               <div className={`rounded-2xl border ${c.bg} p-5 flex flex-col items-center text-center gap-3 h-full`}>
                 <div className={`${c.color}`}>{c.icon}</div>
-                <h3 className="text-xs font-bold text-navy">{c.label}</h3>
-                <p className="text-[11px] text-gray-400 leading-relaxed">{c.desc}</p>
+                <h3 className="text-xs font-bold text-navy">{t(c.label)}</h3>
+                <p className="text-[11px] text-gray-400 leading-relaxed">{t(c.desc)}</p>
               </div>
             </FadeUp>
           ))}
@@ -89,7 +92,7 @@ export default function SertifikasiStandar({ showCTA = false }: { showCTA?: bool
               href="/tentang-kami#bukti-sertifikasi"
               className="btn-primary inline-flex items-center gap-2"
             >
-              Lihat Bukti Sertifikasi
+              {t("Lihat Bukti Sertifikasi")}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>

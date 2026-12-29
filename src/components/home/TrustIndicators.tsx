@@ -1,4 +1,7 @@
 "use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
+
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -36,6 +39,8 @@ const indicators = [
 ];
 
 export default function TrustIndicators() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -80,7 +85,7 @@ export default function TrustIndicators() {
                 {item.icon}
               </div>
               <span className="text-[10px] sm:text-xs font-semibold text-navy leading-snug">
-                {item.label}
+                {t(item.label)}
               </span>
             </div>
           ))}

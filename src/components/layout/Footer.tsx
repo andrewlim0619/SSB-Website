@@ -1,3 +1,8 @@
+"use client";
+
+import { layoutText } from "@/data/layoutCopy";
+
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
 import Link from "next/link";
 
 const quickLinks = [
@@ -12,8 +17,10 @@ const MAPS_URL =
   "https://www.google.com/maps/place/PT.+Sentra+Kuliner+Sejahtera/@-6.1946505,106.6822969,17z/data=!4m15!1m8!3m7!1s0x2e69f9a4b0e6ecd1:0xfe1afe79797bd927!2sPT.+Sentra+Kuliner+Sejahtera!8m2!3d-6.1946505!4d106.6871625!10e1!16s%2Fg%2F11c200dh23!3m5!1s0x2e69f9a4b0e6ecd1:0xfe1afe79797bd927!8m2!3d-6.1946505!4d106.6871625!16s%2Fg%2F11c200dh23?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D";
 
 export default function Footer() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => layoutText(language, text);
   return (
-    <footer
+    <footer lang={language}
       className="bg-navy text-white relative overflow-hidden"
       style={{
         backgroundImage:
@@ -31,8 +38,8 @@ export default function Footer() {
 
           {/* ── LOKASI ── */}
           <div className="pb-10 md:pb-0 md:pr-10">
-            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">Kantor Kami</p>
-            <h3 className="font-bold text-base mb-4 tracking-wide">LOKASI</h3>
+            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">{t("Kantor Kami")}</p>
+            <h3 className="font-bold text-base mb-4 tracking-wide">{t("LOKASI")}</h3>
 
             <div className="flex items-start gap-2 text-sm text-gray-300 mb-4">
               <svg className="w-4 h-4 mt-0.5 shrink-0 text-teal" fill="currentColor" viewBox="0 0 20 20">
@@ -51,7 +58,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="block rounded-xl overflow-hidden border border-white/10 hover:border-teal/60 transition-all group"
-              aria-label="Buka di Google Maps"
+              aria-label={t("Buka di Google Maps")}
             >
               {/* Stylised map tile */}
               <div
@@ -89,7 +96,7 @@ export default function Footer() {
                   <svg className="w-3.5 h-3.5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
-                  <span className="text-xs font-semibold text-white">Buka di Google Maps</span>
+                  <span className="text-xs font-semibold text-white">{t("Buka di Google Maps")}</span>
                 </div>
               </div>
             </a>
@@ -97,7 +104,7 @@ export default function Footer() {
 
           {/* ── QUICK LINKS ── */}
           <div className="py-10 md:py-0 md:px-10">
-            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">Navigasi</p>
+            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">{t("Navigasi")}</p>
             <h3 className="font-bold text-base mb-4 tracking-wide">QUICK LINKS</h3>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
@@ -109,7 +116,7 @@ export default function Footer() {
                     href={link.href}
                     className="text-sm text-gray-300 hover:text-teal transition-colors"
                   >
-                    {link.label}
+                    {t(link.label)}
                   </Link>
                 </li>
               ))}
@@ -118,8 +125,8 @@ export default function Footer() {
 
           {/* ── HUBUNGI KAMI ── */}
           <div className="pt-10 md:pt-0 md:pl-10">
-            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">Kontak</p>
-            <h3 className="font-bold text-base mb-4 tracking-wide">HUBUNGI KAMI</h3>
+            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">{t("Kontak")}</p>
+            <h3 className="font-bold text-base mb-4 tracking-wide">{t("HUBUNGI KAMI")}</h3>
 
             <ul className="space-y-3 text-sm text-gray-300">
               <li>
@@ -132,12 +139,12 @@ export default function Footer() {
 
           {/* ── CTA ── */}
           <div className="pt-10 md:pt-0 md:pl-10">
-            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">Mulai Sekarang</p>
+            <p className="text-teal text-[10px] font-bold uppercase tracking-widest mb-1">{t("Mulai Sekarang")}</p>
             <h3 className="font-bold text-base mb-3 tracking-wide leading-snug">
-              Punya Ide Produk atau<br />Kebutuhan Khusus?
+              {t("Punya Ide Produk atau")}<br />{t("Kebutuhan Khusus?")}
             </h3>
             <p className="text-sm text-gray-400 leading-relaxed mb-5">
-              Tim kami siap membantu Anda mengembangkan solusi makanan terbaik untuk bisnis Anda.
+              {t("Tim kami siap membantu Anda mengembangkan solusi makanan terbaik untuk bisnis Anda.")}
             </p>
             <Link
               href="/hubungi-kami"
@@ -147,7 +154,7 @@ export default function Footer() {
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
               </svg>
-              HUBUNGI KAMI SEKARANG
+              {t("HUBUNGI KAMI SEKARANG")}
             </Link>
           </div>
 

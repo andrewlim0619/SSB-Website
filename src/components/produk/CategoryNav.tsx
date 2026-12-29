@@ -1,6 +1,12 @@
 "use client";
+import { getImageProps } from "next/image";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
+
 
 import { useState } from "react";
+
+const maskImage = (src: string) => `url("${getImageProps({ src, alt: "", width: 64, height: 64, quality: 90 }).props.src}")`;
 
 const categories = [
   {
@@ -18,19 +24,21 @@ const categories = [
     id: "saus",
     label: "Aneka Saus",
     icon: (
-      <span className="block w-6 h-6 shrink-0" style={{ backgroundColor: "currentColor", WebkitMaskImage: "url('/images/icons/noun-jar-7571128.png')", maskImage: "url('/images/icons/noun-jar-7571128.png')", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
+      <span className="block w-6 h-6 shrink-0" style={{ backgroundColor: "currentColor", WebkitMaskImage: maskImage("/images/icons/noun-jar-7571128.png"), maskImage: maskImage("/images/icons/noun-jar-7571128.png"), WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
     ),
   },
   {
     id: "cemilan",
     label: "Cemilan",
     icon: (
-      <span className="block w-6 h-6 shrink-0" style={{ backgroundColor: "currentColor", WebkitMaskImage: "url('/images/icons/noun-snack-8370495.png')", maskImage: "url('/images/icons/noun-snack-8370495.png')", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
+      <span className="block w-6 h-6 shrink-0" style={{ backgroundColor: "currentColor", WebkitMaskImage: maskImage("/images/icons/noun-snack-8370495.png"), maskImage: maskImage("/images/icons/noun-snack-8370495.png"), WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center", filter: "blur(0.5px) contrast(20)" }} />
     ),
   },
 ];
 
 export default function CategoryNav() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   const [active, setActive] = useState("dimsum");
 
   const scrollTo = (id: string) => {
@@ -58,7 +66,7 @@ export default function CategoryNav() {
                 }`}
               >
                 {cat.icon}
-                {cat.label}
+                {t(cat.label)}
               </button>
             ))}
           </div>

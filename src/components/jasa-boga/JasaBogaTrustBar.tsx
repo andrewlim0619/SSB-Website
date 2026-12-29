@@ -1,5 +1,9 @@
 "use client";
 
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
+
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -35,7 +39,8 @@ const indicators = [
   },
 ];
 
-export default function JasaBogaTrustBar() {
+export default function JasaBogaTrustBar({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -80,7 +85,7 @@ export default function JasaBogaTrustBar() {
                 {item.icon}
               </div>
               <span className="text-[10px] sm:text-xs font-semibold text-navy leading-snug">
-                {item.label}
+                {t(item.label)}
               </span>
             </div>
           ))}

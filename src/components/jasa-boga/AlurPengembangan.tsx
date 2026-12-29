@@ -1,3 +1,5 @@
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const steps = [
@@ -64,13 +66,14 @@ const steps = [
   },
 ];
 
-export default function AlurPengembangan() {
+export default function AlurPengembangan({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   return (
     <section className="py-16 bg-blue-50">
       <div className="container-pad">
         <FadeUp className="text-center mb-12">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Proses Kami</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Alur Pengembangan Produk</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Proses Kami")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Alur Pengembangan Produk")}</h2>
         </FadeUp>
 
         {/* Steps row */}
@@ -91,8 +94,8 @@ export default function AlurPengembangan() {
                     {s.num}
                   </span>
                 </div>
-                <h3 className="text-xs font-bold text-navy mb-1">{s.title}</h3>
-                <p className="text-[11px] text-gray-400 leading-relaxed">{s.desc}</p>
+                <h3 className="text-xs font-bold text-navy mb-1">{t(s.title)}</h3>
+                <p className="text-[11px] text-gray-400 leading-relaxed">{t(s.desc)}</p>
               </div>
             </FadeUp>
           ))}

@@ -1,3 +1,5 @@
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -25,7 +27,8 @@ const logoClients = [
 
 const textClients: string[] = [];
 
-export default function KlienKami() {
+export default function KlienKami({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   return (
     <section className="py-16 bg-navy relative overflow-hidden">
       {/* Base gradient */}
@@ -50,10 +53,10 @@ export default function KlienKami() {
       <div className="relative z-10 container-pad">
 
         <FadeUp className="text-center mb-12">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Klien Kami</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-white">Dipercaya oleh Bisnis Terkemuka</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Klien Kami")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-white">{t("Dipercaya oleh Bisnis Terkemuka")}</h2>
           <p className="text-sm text-white/50 mt-2 max-w-lg mx-auto">
-            Hotel bintang lima, jaringan internasional, hingga destinasi hiburan terkemuka di Indonesia.
+            {t("Hotel bintang lima, jaringan internasional, hingga destinasi hiburan terkemuka di Indonesia.")}
           </p>
         </FadeUp>
 
@@ -73,7 +76,7 @@ export default function KlienKami() {
                     fill
                     className="object-contain"
                     style={{ transform: `scale(${c.scale})`, transformOrigin: "center" }}
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" quality={90}
                   />
                 </div>
                 {/* Name label */}

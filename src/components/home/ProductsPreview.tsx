@@ -1,3 +1,6 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import Image from "next/image";
 import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
@@ -27,6 +30,8 @@ const categories = [
 ];
 
 export default function ProductsPreview() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
@@ -34,13 +39,13 @@ export default function ProductsPreview() {
         {/* Header row */}
         <FadeUp className="flex items-center justify-between mb-10">
           <div className="flex-1" />
-          <h2 className="section-title text-center flex-shrink-0">Produk Kami</h2>
+          <h2 className="section-title text-center flex-shrink-0">{t("Produk Kami")}</h2>
           <div className="flex-1 flex justify-end">
             <Link
               href="/produk"
               className="hidden md:flex items-center gap-1 text-sm font-semibold text-navy hover:text-teal transition-colors"
             >
-              LIHAT SEMUA PRODUK
+              {t("LIHAT SEMUA PRODUK")}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -60,7 +65,7 @@ export default function ProductsPreview() {
                   src={cat.image}
                   alt={`${cat.title} — PT Selera Sukses Bersama Supplier Indonesia`}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="100vw"
                 />
                 <div
                   className="absolute inset-0"
@@ -70,10 +75,10 @@ export default function ProductsPreview() {
                   }}
                 />
                 <div className="absolute bottom-0 left-0 right-0 px-5 pb-3 pt-4">
-                  <h3 className="font-bold text-white text-lg mb-1">{cat.title}</h3>
-                  <p className="text-white/75 text-sm mb-3 leading-snug">{cat.description}</p>
+                  <h3 className="font-bold text-white text-lg mb-1">{t(cat.title)}</h3>
+                  <p className="text-white/75 text-sm mb-3 leading-snug">{t(cat.description)}</p>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-300">
-                    Lihat Produk
+                    {t("Lihat Produk")}
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -86,7 +91,7 @@ export default function ProductsPreview() {
 
         <div className="mt-6 text-center md:hidden">
           <Link href="/produk" className="btn-primary">
-            LIHAT SEMUA PRODUK
+            {t("LIHAT SEMUA PRODUK")}
           </Link>
         </div>
 

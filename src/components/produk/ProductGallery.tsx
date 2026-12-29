@@ -1,4 +1,6 @@
 "use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+
 
 import Image from "next/image";
 import { useState } from "react";
@@ -12,6 +14,7 @@ interface Props {
 const BLUR_URL = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjFmNWY5Ii8+PC9zdmc+";
 
 export default function ProductGallery({ images, productName, tags }: Props) {
+  const { language } = useContactLanguage();
   const [active, setActive] = useState(0);
 
   // Packaging/label shots are .jpg; food photography is .png — use contain for packaging so text isn't cropped
@@ -29,7 +32,8 @@ export default function ProductGallery({ images, productName, tags }: Props) {
           fill
           className={`transition-opacity duration-300 ${isPackaging ? "object-contain" : "object-cover"}`}
           priority
-          sizes="(max-width: 768px) 100vw, 60vw"
+          quality={90}
+          sizes="(max-width: 1024px) 100vw, 60vw"
           placeholder="blur"
           blurDataURL={BLUR_URL}
         />
@@ -77,7 +81,7 @@ export default function ProductGallery({ images, productName, tags }: Props) {
                   ? "border-navy shadow-md"
                   : "border-transparent opacity-60 hover:opacity-90"
               }`}
-              aria-label={`Image ${i + 1}`}
+              aria-label={`${language === "en" ? "Image" : "Gambar"} ${i + 1}`}
             >
               <Image
                 src={src}

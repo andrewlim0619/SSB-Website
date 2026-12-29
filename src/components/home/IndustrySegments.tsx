@@ -1,3 +1,6 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const segments = [
@@ -64,16 +67,18 @@ const segments = [
 ];
 
 export default function IndustrySegments() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="py-16 bg-gray-50">
       <div className="container-pad">
 
         <FadeUp className="text-center mb-10">
           <p className="text-teal text-xs font-bold uppercase tracking-widest mb-1">
-            Layanan SSB
+            {t("Layanan SSB")}
           </p>
           <h2 className="section-title">
-            Kami Melayani Berbagai Segmen Industri
+            {t("Kami Melayani Berbagai Segmen Industri")}
           </h2>
         </FadeUp>
 
@@ -85,7 +90,7 @@ export default function IndustrySegments() {
                   {seg.icon}
                 </div>
                 <span className="text-xs font-semibold text-gray-700 text-center leading-snug">
-                  {seg.label}
+                  {t(seg.label)}
                 </span>
               </div>
             </FadeUp>

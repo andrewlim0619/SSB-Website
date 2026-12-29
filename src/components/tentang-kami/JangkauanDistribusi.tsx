@@ -1,5 +1,9 @@
 "use client";
 
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
+
+
 import FadeUp from "@/components/ui/FadeUp";
 import StatCounter from "./StatCounter";
 import dynamic from "next/dynamic";
@@ -18,16 +22,17 @@ const STATS = [
   { numeric: false, display: "Seluruh Indonesia", label: "Jangkauan Distribusi" },
 ];
 
-export default function JangkauanDistribusi() {
+export default function JangkauanDistribusi({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
 
         <FadeUp className="mb-8">
           <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">
-            Distribusi Nasional
+            {t("Distribusi Nasional")}
           </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Jangkauan Distribusi</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Jangkauan Distribusi")}</h2>
         </FadeUp>
 
         <MapIndonesia />
@@ -36,15 +41,15 @@ export default function JangkauanDistribusi() {
           {STATS.map((s, i) => (
             <FadeUp key={s.label} delay={i * 80}>
               <div className="flex flex-col items-center justify-center text-center px-4 py-2">
-                <p className={`font-bold text-teal leading-tight mb-2 whitespace-nowrap ${s.numeric ? "text-4xl" : "text-xl"}`}>
+                <p className={`font-bold text-teal leading-tight mb-2 ${s.numeric ? "text-4xl" : "text-xl"}`}>
                   {s.numeric ? (
                     <StatCounter target={s.target!} suffix={s.suffix} duration={1600 + i * 150} />
                   ) : (
-                    s.display
+                    t(s.display ?? "")
                   )}
                 </p>
                 <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-widest leading-tight">
-                  {s.label}
+                  {t(s.label)}
                 </p>
               </div>
             </FadeUp>

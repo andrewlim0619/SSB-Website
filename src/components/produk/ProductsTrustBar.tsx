@@ -1,3 +1,6 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -38,6 +41,8 @@ const items = [
 ];
 
 export default function ProductsTrustBar() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="py-14 bg-gray-50">
       <div className="container-pad">
@@ -49,8 +54,8 @@ export default function ProductsTrustBar() {
                   {item.icon}
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-navy">{item.label}</p>
-                  <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">{item.desc}</p>
+                  <p className="text-sm font-bold text-navy">{t(item.label)}</p>
+                  <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">{t(item.desc)}</p>
                 </div>
               </div>
             </FadeUp>

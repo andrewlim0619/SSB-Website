@@ -1,3 +1,5 @@
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const solusi = [
@@ -51,13 +53,14 @@ const solusi = [
   },
 ];
 
-export default function SolusiDitawarkan() {
+export default function SolusiDitawarkan({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
         <FadeUp className="text-center mb-10">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Layanan Kami</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Solusi Yang Kami Tawarkan</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Layanan Kami")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Solusi Yang Kami Tawarkan")}</h2>
         </FadeUp>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -65,13 +68,13 @@ export default function SolusiDitawarkan() {
             <FadeUp key={s.title} delay={i * 80}>
               <div className={`rounded-2xl border p-6 h-full flex flex-col ${s.accent}`}>
                 <div className="mb-4">{s.icon}</div>
-                <h3 className="text-sm font-bold text-navy mb-1">{s.title}</h3>
-                <p className="text-xs text-gray-500 mb-4 leading-relaxed">{s.subtitle}</p>
+                <h3 className="text-sm font-bold text-navy mb-1">{t(s.title)}</h3>
+                <p className="text-xs text-gray-500 mb-4 leading-relaxed">{t(s.subtitle)}</p>
                 <ul className="space-y-2 mt-auto">
                   {s.items.map((item) => (
                     <li key={item} className="flex items-center gap-2 text-xs text-gray-600">
                       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${s.badge}`} />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>

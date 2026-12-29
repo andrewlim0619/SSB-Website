@@ -1,9 +1,13 @@
 "use client";
 
+import { layoutText } from "@/data/layoutCopy";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import type { ContactLanguage } from "@/data/contactCopy";
 
 const navLinks = [
   { label: "BERANDA", href: "/" },
@@ -16,9 +20,11 @@ const navLinks = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { language, setLanguage } = useContactLanguage();
+  const t = (text: string) => layoutText(language, text);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
+    <header lang={language} className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Top accent bar */}
       <div className="h-2 bg-navy w-full" />
 
@@ -31,7 +37,7 @@ export default function Header() {
               alt="SSB Logo"
               width={42}
               height={38}
-              className="object-contain"
+              className="object-contain" quality={90}
             />
             <Image
               src="/images/logo/SSB_text_logo.png"
@@ -39,12 +45,12 @@ export default function Header() {
               width={84}
               height={34}
               className="object-contain"
-              style={{ height: "auto" }}
+              style={{ height: "auto" }} quality={90}
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -55,16 +61,31 @@ export default function Header() {
                     : "text-navy"
                 }`}
               >
-                {link.label}
+                {t(link.label)}
               </Link>
             ))}
           </nav>
 
-          {/* Mobile toggle */}
+          {/* Language and mobile menu */}
           <div className="flex items-center gap-3">
+              <div className="relative">
+                <label htmlFor="contact-language" className="sr-only">Language / Bahasa</label>
+                <select
+                  id="contact-language"
+                  value={language}
+                  onChange={(event) => setLanguage(event.target.value as ContactLanguage)}
+                  className="appearance-none rounded-xl border border-gray-200 bg-white pl-3 pr-9 py-2.5 text-sm text-navy focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal/30"
+                >
+                  <option value="id" lang="id">Indonesia</option>
+                  <option value="en" lang="en">English</option>
+                </select>
+                <svg aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
             {/* Hamburger */}
             <button
-              className="md:hidden text-navy"
+              className="lg:hidden text-navy"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Menu"
             >
@@ -83,7 +104,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-md">
+        <div className="lg:hidden bg-white border-t border-gray-100 shadow-md">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -93,7 +114,7 @@ export default function Header() {
                 pathname === link.href ? "text-teal" : "text-navy"
               }`}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
         </div>

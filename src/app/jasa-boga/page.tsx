@@ -1,10 +1,4 @@
-import JasaBogaHero from "@/components/jasa-boga/JasaBogaHero";
-import JasaBogaTrustBar from "@/components/jasa-boga/JasaBogaTrustBar";
-import SolusiDitawarkan from "@/components/jasa-boga/SolusiDitawarkan";
-import AlurPengembangan from "@/components/jasa-boga/AlurPengembangan";
-import MengapaBermitra from "@/components/jasa-boga/MengapaBermitra";
-import KlienKami from "@/components/jasa-boga/KlienKami";
-import SaluranPenjualan from "@/components/jasa-boga/SaluranPenjualan";
+import FoodservicePage from "@/components/jasa-boga/FoodservicePage";
 
 import type { Metadata } from "next";
 
@@ -23,15 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function JasaBoga() {
-  return (
-    <main>
-      <JasaBogaHero />
-      <JasaBogaTrustBar />
-      <SolusiDitawarkan />
-      <AlurPengembangan />
-      <MengapaBermitra />
-      <KlienKami />
-      <SaluranPenjualan />
-    </main>
-  );
+  return <FoodservicePage />;
 }

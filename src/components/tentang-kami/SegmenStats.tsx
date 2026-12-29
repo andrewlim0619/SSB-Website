@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const segments = [
@@ -52,7 +54,8 @@ const segments = [
   },
 ];
 
-export default function SegmenStats() {
+export default function SegmenStats({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <>
       {/* Segmen Industri */}
@@ -61,12 +64,12 @@ export default function SegmenStats() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
 
             <FadeUp>
-              <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Segmen Kami</span>
+              <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Segmen Kami")}</span>
               <h2 className="text-2xl md:text-3xl font-bold text-navy leading-tight">
-                Melayani Berbagai<br />Segmen Industri
+                {t("Melayani Berbagai")}<br />{t("Segmen Industri")}
               </h2>
               <p className="text-sm text-gray-500 mt-3 leading-relaxed">
-                Kami melayani berbagai pelanggan di Indonesia, mulai dari hotel, restoran, kafe, retail, distributor, hingga industri makanan.
+                {t("Kami melayani berbagai pelanggan di Indonesia, mulai dari hotel, restoran, kafe, retail, distributor, hingga industri makanan.")}
               </p>
             </FadeUp>
 
@@ -80,7 +83,7 @@ export default function SegmenStats() {
                     <div className="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center text-navy">
                       {s.icon}
                     </div>
-                    <span className="text-xs font-bold text-navy leading-tight">{s.label}</span>
+                    <span className="text-xs font-bold text-navy leading-tight">{t(s.label)}</span>
                   </div>
                 ))}
               </div>

@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -54,16 +56,17 @@ const certs = [
   },
 ];
 
-export default function BuktiSertifikasi() {
+export default function BuktiSertifikasi({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section id="bukti-sertifikasi" className="py-16 bg-white">
       <div className="container-pad">
 
         <FadeUp className="text-center mb-10">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Transparansi & Kepercayaan</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Bukti Sertifikasi SSB</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Transparansi & Kepercayaan")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Bukti Sertifikasi SSB")}</h2>
           <p className="text-sm text-gray-500 mt-2 max-w-lg mx-auto">
-            Dokumen resmi yang membuktikan komitmen kami terhadap standar kualitas dan keamanan pangan.
+            {t("Dokumen resmi yang membuktikan komitmen kami terhadap standar kualitas dan keamanan pangan.")}
           </p>
         </FadeUp>
 
@@ -91,14 +94,14 @@ export default function BuktiSertifikasi() {
                     </svg>
                   )}
                   <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${c.badgeBg}`}>
-                    {c.category}
+                    {t(c.category)}
                   </span>
                 </div>
 
                 {/* Title + issuer */}
                 <div className="flex-1">
-                  <h3 className="text-sm font-bold text-navy leading-snug mb-1">{c.title}</h3>
-                  <p className="text-xs text-gray-400">{c.issuer} · {c.year}</p>
+                  <h3 className="text-sm font-bold text-navy leading-snug mb-1">{t(c.title)}</h3>
+                  <p className="text-xs text-gray-400">{t(c.issuer)} · {c.year}</p>
                 </div>
 
                 {/* CTA */}
@@ -106,7 +109,7 @@ export default function BuktiSertifikasi() {
                   <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
-                  Lihat Sertifikat
+                  {t("Lihat Sertifikat")}
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                   </svg>

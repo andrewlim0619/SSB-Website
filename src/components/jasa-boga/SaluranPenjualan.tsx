@@ -1,3 +1,5 @@
+import { foodserviceText } from "@/data/foodserviceCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
@@ -13,15 +15,16 @@ const platforms = [
 
 const doubled = [...platforms, ...platforms];
 
-export default function SaluranPenjualan() {
+export default function SaluranPenjualan({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => foodserviceText(language, text);
   return (
     <section className="py-16 bg-white relative overflow-hidden">
 
       <div className="container-pad">
         <FadeUp className="text-center mb-12">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Platform Kami</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Saluran Penjualan Kami</h2>
-          <p className="text-sm text-gray-500 mt-2">Temukan produk SSB di berbagai platform terpercaya.</p>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Platform Kami")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Saluran Penjualan Kami")}</h2>
+          <p className="text-sm text-gray-500 mt-2">{t("Temukan produk SSB di berbagai platform terpercaya.")}</p>
         </FadeUp>
       </div>
 
@@ -49,7 +52,7 @@ export default function SaluranPenjualan() {
                   alt={p.name}
                   fill
                   className="object-contain"
-                  sizes="160px"
+                  sizes="160px" quality={90}
                 />
               </div>
             </div>

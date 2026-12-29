@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const values = [
@@ -58,13 +60,14 @@ const values = [
   },
 ];
 
-export default function NilaiPerusahaan() {
+export default function NilaiPerusahaan({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
         <FadeUp className="text-center mb-10">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Nilai Perusahaan</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Nilai Perusahaan Kami</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Nilai Perusahaan")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Nilai Perusahaan Kami")}</h2>
         </FadeUp>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -74,8 +77,8 @@ export default function NilaiPerusahaan() {
                 <div className={`w-14 h-14 rounded-xl ${v.color} border ${v.accent} flex items-center justify-center mb-4`}>
                   {v.icon}
                 </div>
-                <h3 className="text-sm font-bold text-navy mb-2">{v.label}</h3>
-                <p className="text-[11px] text-gray-400 leading-relaxed">{v.desc}</p>
+                <h3 className="text-sm font-bold text-navy mb-2">{t(v.label)}</h3>
+                <p className="text-[11px] text-gray-400 leading-relaxed">{t(v.desc)}</p>
               </div>
             </FadeUp>
           ))}

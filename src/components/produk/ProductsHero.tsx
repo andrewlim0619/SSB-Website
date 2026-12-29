@@ -1,6 +1,11 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import Image from "next/image";
 
 export default function ProductsHero() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-center overflow-hidden">
 
@@ -11,7 +16,7 @@ export default function ProductsHero() {
           alt="Katalog Frozen Dimsum, Saus, dan Camilan Premium — PT Selera Sukses Bersama"
           fill
           className="object-cover object-center"
-          priority
+          priority sizes="100vw"
         />
         {/* Horizontal gradient — white on left, transparent on right */}
         <div
@@ -33,24 +38,23 @@ export default function ProductsHero() {
             className="inline-block bg-teal/10 text-teal text-xs font-semibold px-3 py-1 rounded mb-4 tracking-wider uppercase"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.1s both" }}
           >
-            Supplier Frozen Dimsum &amp; Makanan Premium
+            {t("Supplier Frozen Dimsum & Makanan Premium")}
           </span>
 
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight mb-4"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.25s both" }}
           >
-            Katalog{" "}
+            {t("Katalog")}{" "}
             <span className="text-teal">Frozen Dimsum</span>
-            , Saus &amp; Camilan Premium
+            {t(", Saus & Camilan Premium")}
           </h1>
 
           <p
             className="text-gray-700 text-sm md:text-base leading-relaxed"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.4s both" }}
           >
-            Temukan pilihan frozen dimsum halal, saus premium, dan camilan berkualitas dari
-            supplier terpercaya untuk kebutuhan hotel, restoran, kafe, dan distributor di seluruh Indonesia.
+            {t("Temukan pilihan frozen dimsum halal, saus premium, dan camilan berkualitas dari supplier terpercaya untuk kebutuhan hotel, restoran, kafe, dan distributor di seluruh Indonesia.")}
           </p>
 
         </div>

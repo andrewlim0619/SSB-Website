@@ -1,7 +1,10 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function TentangHero() {
+export default function TentangHero({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="relative min-h-[75vh] flex items-center overflow-hidden">
 
@@ -9,10 +12,10 @@ export default function TentangHero() {
       <div className="absolute inset-0">
         <Image
           src="/images/banner/warehouse.jpg"
-          alt="PT Selera Sukses Bersama — Gudang Distribusi Frozen Dimsum dan Makanan Premium Indonesia"
+          alt={t("PT Selera Sukses Bersama — Gudang Distribusi Frozen Dimsum dan Makanan Premium Indonesia")}
           fill
           className="object-cover object-center"
-          priority
+          priority sizes="100vw"
         />
         {/* Horizontal gradient — white on left, transparent on right */}
         <div
@@ -34,14 +37,14 @@ export default function TentangHero() {
             className="inline-block bg-teal/10 text-teal text-xs font-semibold px-3 py-1 rounded mb-5 tracking-wider uppercase"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.1s both" }}
           >
-            Tentang Kami
+            {t("Tentang Kami")}
           </span>
 
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight mb-4"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.25s both" }}
           >
-            Mengenal{" "}
+            {t("Mengenal")}{" "}
             <span className="text-teal">PT Selera Sukses Bersama</span>
           </h1>
 
@@ -49,14 +52,14 @@ export default function TentangHero() {
             className="text-xs font-semibold text-navy/50 uppercase tracking-widest mb-4"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.35s both" }}
           >
-            Distributor &amp; Supplier Frozen Food Terpercaya — Jakarta, Jabodetabek &amp; Indonesia
+            {t("Distributor & Supplier Frozen Food Terpercaya — Jakarta, Jabodetabek & Indonesia")}
           </p>
 
           <p
             className="text-sm text-gray-600 leading-relaxed mb-8 max-w-md"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.45s both" }}
           >
-            PT Selera Sukses Bersama adalah distributor dan supplier frozen food, frozen dimsum SKS, dan saus premium The Duck King — melayani hotel, restoran, kafe, retail, dan distributor di Jakarta, Jabodetabek, dan seluruh Indonesia.
+            {t("PT Selera Sukses Bersama adalah distributor dan supplier frozen food, frozen dimsum SKS, dan saus premium The Duck King — melayani hotel, restoran, kafe, retail, dan distributor di Jakarta, Jabodetabek, dan seluruh Indonesia.")}
           </p>
 
           <div
@@ -67,7 +70,7 @@ export default function TentangHero() {
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
               </svg>
-              HUBUNGI KAMI
+              {t("HUBUNGI KAMI")}
             </Link>
           </div>
 

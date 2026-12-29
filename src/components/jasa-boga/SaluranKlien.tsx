@@ -76,7 +76,7 @@ export default function SaluranKlien() {
                     alt={p.name}
                     fill
                     className="object-contain"
-                    sizes="160px"
+                    sizes="160px" quality={90}
                   />
                 </div>
               </div>

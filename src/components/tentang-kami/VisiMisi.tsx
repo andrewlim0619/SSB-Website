@@ -1,3 +1,5 @@
+import { aboutText } from "@/data/aboutCopy";
+import type { ContactLanguage } from "@/data/contactCopy";
 import FadeUp from "@/components/ui/FadeUp";
 
 const misi = [
@@ -44,13 +46,14 @@ const dotBg = {
   backgroundSize: "24px 24px",
 };
 
-export default function VisiMisi() {
+export default function VisiMisi({ language = "id" }: { language?: ContactLanguage }) {
+  const t = (text: string) => aboutText(language, text);
   return (
     <section className="py-16 bg-blue-50">
       <div className="container-pad">
         <FadeUp className="text-center mb-10">
-          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">Visi & Misi Kami</span>
-          <h2 className="text-2xl md:text-3xl font-bold text-navy">Landasan Arah Pertumbuhan Kami</h2>
+          <span className="text-xs font-bold text-teal uppercase tracking-widest block mb-2">{t("Visi & Misi Kami")}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy">{t("Landasan Arah Pertumbuhan Kami")}</h2>
         </FadeUp>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -70,10 +73,10 @@ export default function VisiMisi() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
                   </div>
-                  <p className="text-xl font-bold text-teal uppercase tracking-widest">VISI</p>
+                  <p className="text-xl font-bold text-teal uppercase tracking-widest">{t("VISI")}</p>
                 </div>
                 <p className="text-white/90 text-sm leading-relaxed">
-                  Menjadi perusahaan distribusi makanan dan minuman terpercaya di Indonesia yang dikenal atas kualitas produk, layanan profesional, dan kemitraan jangka panjang.
+                  {t("Menjadi perusahaan distribusi makanan dan minuman terpercaya di Indonesia yang dikenal atas kualitas produk, layanan profesional, dan kemitraan jangka panjang.")}
                 </p>
               </div>
             </div>
@@ -90,7 +93,7 @@ export default function VisiMisi() {
                     <circle cx="12" cy="12" r="2" strokeWidth="1.8" />
                   </svg>
                 </div>
-                <p className="text-xl font-bold text-teal uppercase tracking-widest">MISI</p>
+                <p className="text-xl font-bold text-teal uppercase tracking-widest">{t("MISI")}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {misi.map((m) => (
@@ -102,7 +105,7 @@ export default function VisiMisi() {
                       <span className="text-[10px] font-bold text-teal uppercase tracking-widest block mb-1">
                         {m.num.padStart(2, "0")}
                       </span>
-                      <p className="text-sm text-gray-600 leading-relaxed">{m.text}</p>
+                      <p className="text-sm text-gray-600 leading-relaxed">{t(m.text)}</p>
                     </div>
                   </div>
                 ))}

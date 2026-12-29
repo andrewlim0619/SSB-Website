@@ -18,11 +18,11 @@ export async function POST(req: NextRequest) {
     const { name, email, phone, location, otherLocation, message } = await req.json();
 
     if (!name || !email || !message) {
-      return NextResponse.json({ error: "Mohon lengkapi semua field wajib." }, { status: 400 });
+      return NextResponse.json({ code: "required", error: "Mohon lengkapi semua field wajib." }, { status: 400 });
     }
 
     if (typeof location !== "string" || !CONTACT_LOCATIONS.some((option) => option === location)) {
-      return NextResponse.json({ error: "Mohon pilih lokasi Anda." }, { status: 400 });
+      return NextResponse.json({ code: "location", error: "Mohon pilih lokasi Anda." }, { status: 400 });
     }
 
     const resolvedLocation = location === "Lainnya"
@@ -30,19 +30,19 @@ export async function POST(req: NextRequest) {
       : location;
 
     if (!resolvedLocation) {
-      return NextResponse.json({ error: "Mohon isi lokasi Anda." }, { status: 400 });
+      return NextResponse.json({ code: "otherLocation", error: "Mohon isi lokasi Anda." }, { status: 400 });
     }
 
     if (location === "Lainnya" && otherLocation.length > 100) {
-      return NextResponse.json({ error: "Lokasi maksimal 100 karakter." }, { status: 400 });
+      return NextResponse.json({ code: "locationLength", error: "Lokasi maksimal 100 karakter." }, { status: 400 });
     }
 
     if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json({ error: "Format email tidak valid." }, { status: 400 });
+      return NextResponse.json({ code: "email", error: "Format email tidak valid." }, { status: 400 });
     }
 
     if (name.length > 100 || email.length > 200 || (phone && phone.length > 30) || message.length > 5000) {
-      return NextResponse.json({ error: "Input melebihi batas maksimal." }, { status: 400 });
+      return NextResponse.json({ code: "maxLength", error: "Input melebihi batas maksimal." }, { status: 400 });
     }
 
     const safeName    = escapeHtml(name);
@@ -105,6 +105,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Contact form error:", err);
-    return NextResponse.json({ error: "Gagal mengirim pesan. Silakan coba lagi." }, { status: 500 });
+    return NextResponse.json({ code: "send", error: "Gagal mengirim pesan. Silakan coba lagi." }, { status: 500 });
   }
 }

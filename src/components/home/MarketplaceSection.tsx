@@ -1,7 +1,12 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import Image from "next/image";
 import FadeUp from "@/components/ui/FadeUp";
 
 export default function MarketplaceSection() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="relative py-16 md:py-20 overflow-hidden">
       {/* Background: homepage banner */}
@@ -10,7 +15,7 @@ export default function MarketplaceSection() {
         alt="Background"
         fill
         className="object-cover object-center"
-        priority={false}
+        priority={false} sizes="100vw"
       />
 
       {/* Mobile: soft full overlay so text is readable on portrait screens */}
@@ -29,14 +34,13 @@ export default function MarketplaceSection() {
       <div className="relative z-10 container-pad">
         <FadeUp className="max-w-lg">
           <p className="text-teal text-xs font-bold uppercase tracking-widest mb-2">
-            Belanja Online
+            {t("Belanja Online")}
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-3 leading-snug">
-            Tersedia di Marketplace Terpercaya
+            {t("Tersedia di Marketplace Terpercaya")}
           </h2>
           <p className="text-gray-700 text-sm mb-8 leading-relaxed">
-            Temukan berbagai produk pilihan kami melalui marketplace resmi
-            untuk kemudahan pembelian retail.
+            {t("Temukan berbagai produk pilihan kami melalui marketplace resmi untuk kemudahan pembelian retail.")}
           </p>
 
           <div className="flex items-center gap-4 flex-wrap">
@@ -53,7 +57,7 @@ export default function MarketplaceSection() {
                 width={140}
                 height={38}
                 className="object-contain"
-                unoptimized
+                quality={90}
               />
             </a>
             <a
@@ -69,7 +73,7 @@ export default function MarketplaceSection() {
                 width={100}
                 height={34}
                 className="object-contain"
-                unoptimized
+                quality={90}
               />
             </a>
           </div>

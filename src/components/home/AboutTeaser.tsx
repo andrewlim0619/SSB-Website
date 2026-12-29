@@ -1,3 +1,6 @@
+"use client";
+import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguageProvider";
+import { shopText } from "@/data/shopCopy";
 import Image from "next/image";
 import Link from "next/link";
 import FadeUp from "@/components/ui/FadeUp";
@@ -38,6 +41,8 @@ const highlights = [
 ];
 
 export default function AboutTeaser() {
+  const { language } = useContactLanguage();
+  const t = (text: string) => shopText(language, text);
   return (
     <section className="py-16 bg-white">
       <div className="container-pad">
@@ -48,9 +53,9 @@ export default function AboutTeaser() {
             <div className="relative rounded-xl overflow-hidden h-72 md:h-80 shadow-md">
               <Image
                 src="/images/banner/warehouse.jpg"
-                alt="Gudang distribusi SSB"
+                alt={t("Gudang distribusi SSB")}
                 fill
-                className="object-cover object-center"
+                className="object-cover object-center" sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           </FadeUp>
@@ -58,30 +63,25 @@ export default function AboutTeaser() {
           {/* Text */}
           <FadeUp delay={150}>
             <p className="text-teal text-xs font-bold uppercase tracking-widest mb-2">
-              Tentang Kami
+              {t("Tentang Kami")}
             </p>
             <h2 className="section-title mb-4">PT Selera Sukses Bersama</h2>
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
-              PT Selera Sukses Bersama merupakan perusahaan distribusi makanan yang
-              berkomitmen menghadirkan produk berkualitas tinggi untuk kebutuhan
-              foodservice dan retail. Kami melayani hotel, restoran, kafe, katering,
-              distributor, convenience store dan pelaku usaha kuliner dengan fokus pada
-              kualitas produk, konsistensi rasa, dan layanan distribusi yang dapat
-              diandalkan.
+              {t("PT Selera Sukses Bersama merupakan perusahaan distribusi makanan yang berkomitmen menghadirkan produk berkualitas tinggi untuk kebutuhan foodservice dan retail. Kami melayani hotel, restoran, kafe, katering, distributor, convenience store dan pelaku usaha kuliner dengan fokus pada kualitas produk, konsistensi rasa, dan layanan distribusi yang dapat diandalkan.")}
             </p>
 
             <div className="grid grid-cols-2 gap-3 mb-6">
               {highlights.map((h) => (
                 <div key={h.label} className="flex items-center gap-2 text-sm text-gray-700">
                   {h.icon}
-                  <span className="font-medium">{h.label}</span>
+                  <span className="font-medium">{t(h.label)}</span>
                 </div>
               ))}
             </div>
 
             <div className="flex justify-center md:justify-start">
               <Link href="/tentang-kami" className="btn-primary">
-                LEBIH LANJUT TENTANG KAMI
+                {t("LEBIH LANJUT TENTANG KAMI")}
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
