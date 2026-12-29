@@ -4,7 +4,7 @@ import { useContactLanguage } from "@/components/hubungi-kami/ContactLanguagePro
 import { shopText } from "@/data/shopCopy";
 
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const maskImage = (src: string) => `url("${getImageProps({ src, alt: "", width: 64, height: 64, quality: 90 }).props.src}")`;
 
@@ -40,33 +40,38 @@ export default function CategoryNav() {
   const { language } = useContactLanguage();
   const t = (text: string) => shopText(language, text);
   const [active, setActive] = useState("dimsum");
+  const navRef = useRef<HTMLDivElement>(null);
 
   const scrollTo = (id: string) => {
     setActive(id);
     const el = document.getElementById(id);
     if (!el) return;
-    const offset = 130;
+    const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 72;
+    const offset = headerHeight + (navRef.current?.getBoundingClientRect().height ?? 0) + 16;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
-    <div className="sticky top-16 z-40 bg-white/80 backdrop-blur-sm border-b border-gray-100">
+    <div ref={navRef} className="sticky top-[72px] z-40 bg-white/80 backdrop-blur-sm border-b border-gray-100">
       <div className="container-pad py-3">
         <div className="flex justify-center">
-          <div className="flex items-center gap-1 bg-white rounded-full shadow-lg px-2 py-1.5 overflow-x-auto no-scrollbar">
+          <div className="grid grid-cols-3 w-full gap-1 bg-white rounded-2xl shadow-lg px-2 py-1.5 md:flex md:w-auto md:items-center md:rounded-full">
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={active === cat.id}
+                aria-controls={cat.id}
                 onClick={() => scrollTo(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200 ${
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold uppercase tracking-wide md:flex-row md:gap-2 md:px-4 md:rounded-full md:whitespace-nowrap transition-all duration-200 ${
                   active === cat.id
                     ? "bg-navy text-white shadow-sm"
                     : "text-navy hover:bg-navy/8"
                 }`}
               >
-                {cat.icon}
-                {t(cat.label)}
+                <span aria-hidden="true" className="shrink-0">{cat.icon}</span>
+                <span className="flex min-h-8 items-center justify-center md:min-h-0">{t(cat.label)}</span>
               </button>
             ))}
           </div>
