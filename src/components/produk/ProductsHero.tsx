@@ -27,7 +27,7 @@ export default function ProductsHero() {
           }}
         />
         {/* Mobile overlay — keeps text readable on phones */}
-        <div className="absolute inset-0 bg-white/40 md:hidden" />
+        <div className="absolute inset-0 bg-white/70 md:hidden" />
       </div>
 
       {/* Text */}

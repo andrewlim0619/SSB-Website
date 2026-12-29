@@ -8,7 +8,7 @@ export default function HeroSection() {
   const { language } = useContactLanguage();
   const t = (text: string) => shopText(language, text);
   return (
-    <section className="relative min-h-[92vh] md:min-h-screen flex items-start overflow-hidden">
+    <section className="relative md:min-h-screen flex items-start overflow-hidden">
 
       {/* Full-bleed background image */}
       <div className="absolute inset-0">
@@ -27,12 +27,12 @@ export default function HeroSection() {
               "linear-gradient(to right, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.85) 30%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0) 70%)",
           }}
         />
-        {/* Extra mobile overlay — covers full image lightly so text stays readable on small screens */}
-        <div className="absolute inset-0 bg-white/30 md:hidden" />
+        {/* Extra mobile overlay — softens the photo behind the copy on small screens */}
+        <div className="absolute inset-0 bg-white/70 md:hidden" />
       </div>
 
       {/* Text */}
-      <div className="relative z-10 w-full pt-8 md:pt-12 pb-16 px-6 sm:px-12 lg:px-20">
+      <div className="relative z-10 w-full pt-9 pb-24 md:pt-12 md:pb-16 px-6 sm:px-12 lg:px-20">
         <div className="max-w-lg">
 
           <span
@@ -43,7 +43,7 @@ export default function HeroSection() {
           </span>
 
           <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight mb-4"
+            className="text-[32px] tracking-tight sm:text-4xl md:tracking-normal lg:text-5xl font-bold text-navy leading-tight mb-4"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.25s both" }}
           >
             {t("Supplier & Distributor")}{" "}
@@ -57,28 +57,38 @@ export default function HeroSection() {
             className="text-gray-700 text-sm md:text-base mb-3 leading-relaxed"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.4s both" }}
           >
-            {t("PT Selera Sukses Bersama adalah distributor dan supplier frozen food, frozen dimsum SKS, serta saus premium The Duck King — melayani hotel, restoran, kafe, retail, dan distributor di Jakarta, Jabodetabek, dan seluruh Indonesia.")}
+            <span className="md:hidden">
+              {t("SSB menyediakan frozen food, dimsum SKS, dan saus The Duck King untuk bisnis kuliner di seluruh Indonesia.")}
+            </span>
+            <span className="hidden md:inline">
+              {t("PT Selera Sukses Bersama adalah distributor dan supplier frozen food, frozen dimsum SKS, serta saus premium The Duck King — melayani hotel, restoran, kafe, retail, dan distributor di Jakarta, Jabodetabek, dan seluruh Indonesia.")}
+            </span>
           </p>
           <p
             className="text-gray-600 text-sm mb-8 leading-relaxed"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.4s both" }}
           >
-            {t("Produk halal bersertifikat, kualitas konsisten, distribusi andal — solusi frozen food B2B terpercaya untuk bisnis Anda.")}
+            <span className="md:hidden">
+              {t("Halal bersertifikat, kualitas konsisten, distribusi andal.")}
+            </span>
+            <span className="hidden md:inline">
+              {t("Produk halal bersertifikat, kualitas konsisten, distribusi andal — solusi frozen food B2B terpercaya untuk bisnis Anda.")}
+            </span>
           </p>
 
           <div
-            className="flex flex-wrap gap-3"
+            className="grid min-[360px]:grid-cols-2 gap-3 md:flex md:flex-wrap"
             style={{ animation: "ssb-fade-up 0.6s ease-out 0.55s both" }}
           >
-            <Link href="/produk" className="btn-primary">
+            <Link href="/produk" className="btn-primary justify-center px-3 text-xs min-h-12 md:px-6 md:text-sm">
               {t("LIHAT PRODUK")}
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link href="/hubungi-kami" className="btn-outline">
+            <Link href="/hubungi-kami" className="btn-outline justify-center px-3 text-xs min-h-12 md:px-6 md:text-sm">
               {t("HUBUNGI KAMI")}
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>

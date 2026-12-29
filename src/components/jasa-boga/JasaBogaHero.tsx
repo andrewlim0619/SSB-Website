@@ -23,7 +23,7 @@ export default function JasaBogaHero({ language = "id" }: { language?: ContactLa
               "linear-gradient(to right, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.88) 32%, rgba(255,255,255,0.50) 58%, rgba(255,255,255,0) 74%)",
           }}
         />
-        <div className="absolute inset-0 bg-white/40 md:hidden" />
+        <div className="absolute inset-0 bg-white/70 md:hidden" />
       </div>
 
       {/* Hero content */}

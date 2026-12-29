@@ -1,6 +1,8 @@
 import type { ContactLanguage } from "./contactCopy";
 
 const english: Record<string, string> = {
+  "SSB menyediakan frozen food, dimsum SKS, dan saus The Duck King untuk bisnis kuliner di seluruh Indonesia.": "SSB supplies frozen food, SKS dimsum, and The Duck King sauces to food businesses across Indonesia.",
+  "Halal bersertifikat, kualitas konsisten, distribusi andal.": "Certified halal, consistent quality, reliable distribution.",
   "Hotel Bintang Lima, Jakarta": "Five-Star Hotel, Jakarta",
   "Restoran Jade Garden, Surabaya": "Jade Garden Restaurant, Surabaya",
   "Produk Berkualitas": "Quality Products",

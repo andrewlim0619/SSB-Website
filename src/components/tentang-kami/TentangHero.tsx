@@ -26,7 +26,7 @@ export default function TentangHero({ language = "id" }: { language?: ContactLan
           }}
         />
         {/* Mobile overlay — keeps text readable on small screens */}
-        <div className="absolute inset-0 bg-white/40 md:hidden" />
+        <div className="absolute inset-0 bg-white/70 md:hidden" />
       </div>
 
       {/* Content */}
